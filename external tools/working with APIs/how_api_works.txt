@@ -1,0 +1,9 @@
+How API Works 
+
+1. You send a request to the API's URL with parameters (like coordinates)
+2. The API processes your request and finds the data
+3. You recieve JSON data back with the informaction
+4. you extract the specific parts you need
+
+the pattern always the same: connect to an API. send request, get data back, use it in your code.APIs are how modern software talk to each other.
+
