@@ -1,0 +1,2 @@
+what is JSON? JSON ( Javascript object ) is just a way to structure data, similar to CSV or EXCEL files. While CSV stores data in raws and clolumns, JSON key-value pairs like python dictionaries.
+
