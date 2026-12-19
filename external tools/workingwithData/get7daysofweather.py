@@ -30,5 +30,32 @@ daily_data = data['daily']
 # create a DataFrame
 df = pd.DataFrame({
   'date': daily_data['time'],
-  
+  'max_temp': daily_data['temperature_2m_max'],
+  'min_temp': daily_data['temperature_2m_min']
 })
+
+# convert date strings to datetime
+df['date'] = pd.to_datetime(df['date'])
+
+print(df)
+
+import matplotlib.pyplot as plt
+
+# create the plot
+plt.figure(figsize=(10 , 6))
+plt.plot(df['date'], df['max_temp'], marker='o', label='Max Temp')
+plt.plot(df['date'], df['min_temp'], marker='o', label='Min Temp')
+
+# add labels and title
+plt.xlabel('Date')
+plt.ylabel('Temperature (°C)')
+plt.title('Paris Weather - Past 7 Days')
+plt.legend()
+
+# Rotate x-axis labels for readability
+plt.xticks(rotation=45)
+plt.tight_layout()
+
+#Save the plot as an image file
+plt.savefig('paris_weather_past_7_days.png')
+plt.show()
