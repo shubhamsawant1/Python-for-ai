@@ -12,7 +12,7 @@ start_date = week_ago.strftime("%Y-%m-%d")
 end_date = today.strftime("%Y-%m-%d")
 
 # get Paris weather for past week
-url = f"https://api.open-meteo.com/v1/forecast?latitude=48.85&longitude=2.35&start_date={start_date}&end_date={end_date}&daily=temperature_2m_max,temperature_2m_min"
+url = f"https://api.open-meteo.com/v1/forecast?latitude=16.664717&longitude=74.288524&start_date={start_date}&end_date={end_date}&daily=temperature_2m_max,temperature_2m_min"
 
 response = requests.get(url)
 
@@ -51,7 +51,7 @@ plt.plot(df['date'], df['min_temp'], marker='o', label='Min Temp')
 # add labels and title
 plt.xlabel('Date')
 plt.ylabel('Temperature (°C)')
-plt.title('Paris Weather - Past 7 Days')
+plt.title('Gokul Shirgaon Weather - Past 7 Days')
 plt.legend()
 
 # Rotate x-axis labels for readability
@@ -59,7 +59,7 @@ plt.xticks(rotation=45)
 plt.tight_layout()
 
 #Save the plot as an image file
-plt.savefig('paris_weather_past_7_days.png')
+plt.savefig('Gokul_Shirgaon_weather_past_7_days.png')
 plt.show()
 
 # save to CSV
@@ -70,5 +70,5 @@ if not os.path.exists('data'):
     os.makedirs('data')
 
 # save to CSV
-df.to_csv('data/paris_weather_past_7_days.csv', index=False)
-print("Data saved to data/paris_weather_past_7_days.csv")
+df.to_csv('data/Gokul_Shirgaon_weather_past_7_days.csv', index=False)
+print("Data saved to data/Gokul_Shirgaon_weather_past_7_days.csv")
