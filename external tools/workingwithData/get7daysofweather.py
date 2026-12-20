@@ -39,6 +39,8 @@ df['date'] = pd.to_datetime(df['date'])
 
 print(df)
 
+# Visualize the data using matplotlib
+# create a simple line chart: 
 import matplotlib.pyplot as plt
 
 # create the plot
@@ -59,3 +61,14 @@ plt.tight_layout()
 #Save the plot as an image file
 plt.savefig('paris_weather_past_7_days.png')
 plt.show()
+
+# save to CSV
+import os
+
+# create a data folder if it doesn't exist
+if not os.path.exists('data'):
+    os.makedirs('data')
+
+# save to CSV
+df.to_csv('data/paris_weather_past_7_days.csv', index=False)
+print("Data saved to data/paris_weather_past_7_days.csv")
